@@ -6,9 +6,9 @@ An exception-first redesign of a production studio's **All work** screen (`50` j
 - **Design note (1 page):** [docs/design-notes.md](docs/design-notes.md)
 
 <p>
-  <img src="docs/screenshots/desktop-light.png" alt="Redesigned Wyrd Media Labs All work tracker in desktop light theme showing the Overloaded (250) demo dataset with summary cards, filters, and grouped overdue rows" width="880" />
+  <img src="docs/screenshots/desktop-light.png" alt="Redesigned Wyrd Media Labs All work tracker in desktop light theme showing the Normal (50) dataset defaulted to Needs attention (18) with Overdue (10), Blocked (4 including 1 overdue), and Due today (5)" width="860" />
 </p>
-<sub>Desktop light theme preview (currently captured in the <strong>Overloaded (250)</strong> demo dataset mode).</sub>
+<sub>Default landing view: desktop light theme, <strong>Normal (50)</strong> dataset, <strong>Needs attention (18)</strong>.</sub>
 
 ## Original Problem
 
@@ -23,10 +23,10 @@ All names, clients, brands, and jobs come unchanged from the original JSON files
 
 ## Application Preview
 
-### Desktop — Light Theme (Overloaded · 250 jobs)
+### Desktop — Light Theme (Normal · 50 jobs · Needs attention)
 
 <p>
-  <img src="docs/screenshots/desktop-light.png" alt="Desktop light theme screenshot showing 50 overdue, 20 blocked including 5 overdue, 25 due today, and synthetic copy ID chips such as WRD-128-C2" width="860" />
+  <img src="docs/screenshots/desktop-light.png" alt="Desktop light theme screenshot showing 50 total jobs, 41 active, 10 overdue, 4 blocked including 1 overdue, 5 due today, and 18 unique jobs in Needs attention" width="860" />
 </p>
 
 ### Desktop — Dark Theme (Overloaded · 250 jobs)
@@ -50,6 +50,13 @@ All names, clients, brands, and jobs come unchanged from the original JSON files
   <img src="docs/screenshots/empty-state.png" alt="Desktop dark theme empty dataset state showing zeroed counts, no empty table headers or filters, No work to display message, and Restore normal data button" width="860" />
 </p>
 <sub>Empty demo dataset (<code>0</code> jobs) showing zeroed statistics and a direct <strong>Restore normal data</strong> action.</sub>
+
+### Overloaded Dataset State (250 jobs)
+
+<p>
+  <img src="docs/screenshots/overloaded-state.png" alt="Desktop light theme overloaded demo dataset showing 250 jobs, 50 overdue with initial cap of 12 of 50, 20 blocked including 5 overdue, 25 due today, and synthetic copy ID chips such as WRD-128-C2" width="860" />
+</p>
+<sub>Overloaded demo dataset (<code>250</code> jobs) showing progressive disclosure (<code>12 of 50</code>) and subtle synthetic copy ID chips (<code>WRD-128-C2</code>, <code>WRD-128-C3</code>).</sub>
 
 ## Three Primary User Questions
 
@@ -111,10 +118,11 @@ Wyrd_media_labsAssign/
 │   ├── design-notes.md                  # 1-page design rationale & AI disclosure
 │   ├── screenshots/
 │   │   ├── desktop-dark.png             # Final desktop dark theme (Overloaded · 250)
-│   │   ├── desktop-light.png            # Final desktop light theme (Overloaded · 250)
+│   │   ├── desktop-light.png            # Primary desktop light theme (Normal · 50)
 │   │   ├── empty-state.png              # Empty demo dataset state (0 jobs · dark)
 │   │   ├── mobile-dark.png              # Final mobile dark theme (Normal · 50)
-│   │   └── mobile-light.png             # Final mobile light theme (Overloaded · 250)
+│   │   ├── mobile-light.png             # Final mobile light theme (Overloaded · 250)
+│   │   └── overloaded-state.png         # Overloaded demo dataset state (250 jobs · light)
 │   └── starting-screen.png              # Original starter screenshot (preserved)
 ├── src/
 │   ├── components/
