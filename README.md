@@ -2,7 +2,7 @@
 
 An exception-first redesign of a production studio's **All work** screen (`50` jobs across `5` clients), built with React, Vite, and Tailwind CSS v4.
 
-- **Live deployment:** `https://wyrdmedialabsassign.vercel.app/`
+- **Live deployment:** [View live application](https://wyrdmedialabsassign.vercel.app/)
 - **Design note (1 page):** [docs/design-notes.md](docs/design-notes.md)
 
 <p>
@@ -22,12 +22,6 @@ In the starter screen, all 50 jobs sat in one flat table with identical visual w
 All names, clients, brands, and jobs come unchanged from the original JSON files in `data/`.
 
 ## Application Preview
-
-### Desktop — Light Theme (Normal · 50 jobs · Needs attention)
-
-<p>
-  <img src="docs/screenshots/desktop-light.png" alt="Desktop light theme screenshot showing 50 total jobs, 41 active, 10 overdue, 4 blocked including 1 overdue, 5 due today, and 18 unique jobs in Needs attention" width="860" />
-</p>
 
 ### Desktop — Dark Theme (Overloaded · 250 jobs)
 
