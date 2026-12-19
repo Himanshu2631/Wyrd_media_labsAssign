@@ -23,6 +23,12 @@ const GROUP_DISPLAY_LABELS = {
   completed: 'Completed',
 }
 
+export const URGENCY_LABELS = Object.freeze({
+  overdue: 'Overdue',
+  blocked: 'Blocked',
+  due_today: 'Due today',
+})
+
 export function getStatusLabel(status) {
   return STATUS_LABELS[status] ?? status
 }

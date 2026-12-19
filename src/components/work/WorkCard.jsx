@@ -132,15 +132,19 @@ function WorkCard({ item, today, peopleByInitials, isExpanded, onToggle }) {
         </div>
       </div>
 
-      {isExpanded && (
-        <div id={detailsId} className="border-t border-border-subtle">
+      <div
+        id={detailsId}
+        hidden={!isExpanded}
+        className={isExpanded ? 'border-t border-border-subtle' : undefined}
+      >
+        {isExpanded && (
           <WorkDetails
             item={item}
             today={today}
             peopleByInitials={peopleByInitials}
           />
-        </div>
-      )}
+        )}
+      </div>
     </article>
   )
 }

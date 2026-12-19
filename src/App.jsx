@@ -20,7 +20,7 @@ import {
   needsAttention,
   sortWorkItems,
 } from './utils/workUtils.js'
-import { getGroupDisplayLabel } from './utils/workFormat.js'
+import { URGENCY_LABELS, getGroupDisplayLabel } from './utils/workFormat.js'
 import {
   EMPTY_FILTERS,
   buildPeopleByInitials,
@@ -41,12 +41,6 @@ const INITIAL_EXPANDED_GROUPS = {
   due_today: true,
   other_active: true,
   completed: false,
-}
-
-const URGENCY_LABELS = {
-  overdue: 'Overdue',
-  blocked: 'Blocked',
-  due_today: 'Due today',
 }
 
 function App() {
@@ -184,10 +178,14 @@ function App() {
     setGroupDisplayLimits({})
   }
 
-  function handleSelectView(nextView) {
+  function clearUrgencyFilter() {
     setActiveFilter(null)
-    setViewMode(nextView)
     setGroupDisplayLimits({})
+  }
+
+  function handleSelectView(nextView) {
+    clearUrgencyFilter()
+    setViewMode(nextView)
   }
 
   function handleSelectFilter(nextFilter) {
@@ -318,10 +316,7 @@ function App() {
             totalCount={stats.total}
             activeFilter={activeFilter}
             activeFilterCount={activeFilterCount}
-            onClearFilter={() => {
-              setActiveFilter(null)
-              setGroupDisplayLimits({})
-            }}
+            onClearFilter={clearUrgencyFilter}
           />
 
           <WorkFilters
@@ -405,10 +400,7 @@ function App() {
                   {activeFilter && stats.total > 0 && (
                     <button
                       type="button"
-                      onClick={() => {
-                        setActiveFilter(null)
-                        setGroupDisplayLimits({})
-                      }}
+                      onClick={clearUrgencyFilter}
                       className="inline-flex min-h-10 items-center rounded bg-ink px-4 py-2 text-[12.5px] font-medium text-bg transition-colors hover:opacity-90"
                     >
                       Clear {URGENCY_LABELS[activeFilter]} filter

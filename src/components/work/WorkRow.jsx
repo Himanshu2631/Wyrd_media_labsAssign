@@ -160,8 +160,12 @@ function WorkRow({ item, today, peopleByInitials, isExpanded, onToggle }) {
         </td>
       </tr>
 
-      {isExpanded && (
-        <tr id={detailsId} className="border-b border-border-subtle last:border-b-0">
+      <tr
+        id={detailsId}
+        hidden={!isExpanded}
+        className="border-b border-border-subtle last:border-b-0"
+      >
+        {isExpanded && (
           <td colSpan={6} className="p-0">
             <WorkDetails
               item={item}
@@ -169,8 +173,8 @@ function WorkRow({ item, today, peopleByInitials, isExpanded, onToggle }) {
               peopleByInitials={peopleByInitials}
             />
           </td>
-        </tr>
-      )}
+        )}
+      </tr>
     </>
   )
 }

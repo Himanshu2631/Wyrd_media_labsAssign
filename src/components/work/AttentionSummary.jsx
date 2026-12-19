@@ -85,7 +85,11 @@ function AttentionSummary({
                   className={`h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4 ${card.iconColor}`}
                   aria-hidden="true"
                 />
-                <span className="truncate text-[10px] font-medium uppercase tracking-[0.1em] text-ink-secondary sm:text-[11px] sm:tracking-[0.12em]">
+                <span
+                  className={`truncate text-[10px] font-medium uppercase tracking-[0.1em] sm:text-[11px] sm:tracking-[0.12em] ${
+                    isSelected ? 'text-ink' : 'text-ink-secondary'
+                  }`}
+                >
                   {card.label}
                 </span>
               </span>
@@ -105,7 +109,11 @@ function AttentionSummary({
                 {count}
               </span>
               {hint && (
-                <span className="hidden truncate text-[11px] text-ink-secondary sm:inline">
+                <span
+                  className={`hidden truncate text-[11px] sm:inline ${
+                    isSelected ? 'text-ink' : 'text-ink-secondary'
+                  }`}
+                >
                   {hint}
                 </span>
               )}

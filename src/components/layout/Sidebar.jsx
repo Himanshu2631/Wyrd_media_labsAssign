@@ -83,38 +83,41 @@ function Sidebar({ clients, selectedClient = '', onSelectClient }) {
           </button>
         </div>
 
-        {menuOpen && (
-          <nav
-            id="mobile-workspace-nav"
-            aria-label="Mobile workspace directory"
-            className="border-t border-border px-4 py-4"
-          >
-            <p className="mb-2 text-[10px] font-medium uppercase tracking-[0.14em] text-ink-sidebar-secondary">
-              Production
-            </p>
-            <button
-              type="button"
-              aria-pressed={!selectedClient}
-              onClick={() => handleMobileSelectClient('')}
-              className={`mb-4 flex min-h-11 w-full items-center rounded border px-3 text-left text-[13px] transition-colors ${
-                !selectedClient
-                  ? 'border-ink bg-surface font-medium text-ink'
-                  : 'border-border bg-bg text-ink-sidebar-secondary hover:bg-surface'
-              }`}
-            >
-              All clients
-            </button>
+        <nav
+          id="mobile-workspace-nav"
+          aria-label="Mobile workspace directory"
+          hidden={!menuOpen}
+          className="border-t border-border px-4 py-4"
+        >
+          {menuOpen && (
+            <>
+              <p className="mb-2 text-[10px] font-medium uppercase tracking-[0.14em] text-ink-sidebar-secondary">
+                Production
+              </p>
+              <button
+                type="button"
+                aria-pressed={!selectedClient}
+                onClick={() => handleMobileSelectClient('')}
+                className={`mb-4 flex min-h-11 w-full items-center rounded border px-3 text-left text-[13px] transition-colors ${
+                  !selectedClient
+                    ? 'border-ink bg-surface font-medium text-ink'
+                    : 'border-border bg-bg text-ink-sidebar-secondary hover:bg-surface'
+                }`}
+              >
+                All clients
+              </button>
 
-            <p className="mb-2 text-[10px] font-medium uppercase tracking-[0.14em] text-ink-sidebar-secondary">
-              Clients
-            </p>
-            <ClientList
-              clients={clients}
-              selectedClient={selectedClient}
-              onSelectClient={handleMobileSelectClient}
-            />
-          </nav>
-        )}
+              <p className="mb-2 text-[10px] font-medium uppercase tracking-[0.14em] text-ink-sidebar-secondary">
+                Clients
+              </p>
+              <ClientList
+                clients={clients}
+                selectedClient={selectedClient}
+                onSelectClient={handleMobileSelectClient}
+              />
+            </>
+          )}
+        </nav>
       </header>
 
       {/* Desktop compact left sidebar */}

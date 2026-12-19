@@ -1,4 +1,5 @@
 import { ChevronDown, ChevronRight } from 'lucide-react'
+import { OVERLOADED_GROUP_LIMIT } from '../../utils/datasetUtils.js'
 import WorkRow from './WorkRow.jsx'
 import WorkCard from './WorkCard.jsx'
 
@@ -22,6 +23,7 @@ function WorkGroup({
   expandedItemIds,
   onToggleItem,
   visibleLimit = items.length,
+  pageSize = OVERLOADED_GROUP_LIMIT,
   onShowMore,
   onShowAll,
 }) {
@@ -37,41 +39,43 @@ function WorkGroup({
   return (
     <section aria-labelledby={headingId} className="mb-6 last:mb-0">
       <div className="mb-2 flex items-center justify-between gap-2">
-        <button
-          type="button"
+        <h2
           id={headingId}
-          aria-expanded={isExpanded}
-          aria-controls={panelId}
-          onClick={() => onToggleGroup(groupKey)}
-          className="flex min-w-0 flex-1 items-center gap-2 rounded py-1 text-left transition-colors hover:bg-surface-subtle/60"
+          className="min-w-0 flex-1 font-serif text-[20px] font-normal leading-tight"
         >
-          {isExpanded ? (
-            <ChevronDown
-              className="h-4 w-4 shrink-0 text-ink-secondary"
+          <button
+            type="button"
+            aria-expanded={isExpanded}
+            aria-controls={panelId}
+            onClick={() => onToggleGroup(groupKey)}
+            className="flex w-full min-w-0 items-center gap-2 rounded py-1 text-left transition-colors hover:bg-surface-subtle/60"
+          >
+            {isExpanded ? (
+              <ChevronDown
+                className="h-4 w-4 shrink-0 text-ink-secondary"
+                aria-hidden="true"
+              />
+            ) : (
+              <ChevronRight
+                className="h-4 w-4 shrink-0 text-ink-secondary"
+                aria-hidden="true"
+              />
+            )}
+            <span
+              className={`h-2 w-2 shrink-0 rounded-full ${accent.dot}`}
               aria-hidden="true"
             />
-          ) : (
-            <ChevronRight
-              className="h-4 w-4 shrink-0 text-ink-secondary"
-              aria-hidden="true"
-            />
-          )}
-          <span
-            className={`h-2 w-2 shrink-0 rounded-full ${accent.dot}`}
-            aria-hidden="true"
-          />
-          <h2 className={`font-serif text-[20px] font-normal leading-tight ${accent.text}`}>
-            {label}
-          </h2>
-          <span className="rounded-sm border border-border bg-surface px-1.5 py-0.5 font-mono text-[11px] leading-none tabular-nums text-ink-secondary">
-            {isTruncated ? `${displayedItems.length} of ${items.length}` : items.length}
-          </span>
-          {subtitle && (
-            <span className="hidden truncate text-[12px] text-ink-secondary sm:inline">
-              · {subtitle}
+            <span className={accent.text}>{label}</span>
+            <span className="rounded-sm border border-border bg-surface px-1.5 py-0.5 font-sans font-mono text-[11px] leading-none tabular-nums text-ink-secondary">
+              {isTruncated ? `${displayedItems.length} of ${items.length}` : items.length}
             </span>
-          )}
-        </button>
+            {subtitle && (
+              <span className="hidden truncate font-sans text-[12px] text-ink-secondary sm:inline">
+                · {subtitle}
+              </span>
+            )}
+          </button>
+        </h2>
       </div>
 
       {subtitle && (
@@ -80,8 +84,9 @@ function WorkGroup({
         </p>
       )}
 
-      {isExpanded && (
-        <div id={panelId}>
+      <div id={panelId} hidden={!isExpanded}>
+        {isExpanded && (
+          <>
           {/* Desktop grouped table — sized to show Deadline cleanly at laptop widths (1280px+) */}
           <div className="hidden overflow-hidden rounded border border-border bg-surface lg:block">
             <table className="w-full table-fixed border-collapse text-left">
@@ -164,7 +169,7 @@ function WorkGroup({
                     onClick={() => onShowMore(groupKey)}
                     className="inline-flex min-h-9 items-center rounded border border-border bg-bg px-3 py-1 text-[12px] font-medium text-ink transition-colors hover:bg-surface-subtle"
                   >
-                    Show {Math.min(12, remainingCount)} more
+                    Show {Math.min(pageSize, remainingCount)} more
                   </button>
                 )}
                 {onShowAll && (
@@ -179,8 +184,9 @@ function WorkGroup({
               </div>
             </div>
           )}
-        </div>
-      )}
+          </>
+        )}
+      </div>
     </section>
   )
 }

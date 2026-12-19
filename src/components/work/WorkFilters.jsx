@@ -95,7 +95,7 @@ function WorkFilters({
               type="search"
               value={filters.search}
               onChange={(event) => onChangeSearch(event.target.value)}
-              placeholder="Search title, ID, client, brand, type, owner…"
+              placeholder="Search jobs, ID, owner..."
               className="h-10 w-full rounded border border-border bg-bg pl-8 pr-3 text-[13px] text-ink placeholder:text-ink-secondary md:h-9 md:text-[12.5px]"
             />
           </div>
@@ -242,7 +242,7 @@ function WorkFilters({
               type="button"
               onClick={() => onRemoveFilter(chip.key)}
               aria-label={`Remove ${chip.label} filter`}
-              className="inline-flex min-h-7 items-center gap-1 rounded-sm border border-border bg-bg px-2 py-0.5 text-[11.5px] text-ink transition-colors hover:bg-surface-subtle"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-sm border border-border bg-bg px-2.5 py-1.5 text-[11.5px] text-ink transition-colors hover:bg-surface-subtle md:min-h-7 md:gap-1 md:px-2 md:py-0.5"
             >
               <span className="max-w-[200px] truncate">{chip.label}</span>
               <X className="h-3 w-3 shrink-0 text-ink-secondary" aria-hidden="true" />
@@ -253,7 +253,7 @@ function WorkFilters({
             <button
               type="button"
               onClick={onClearAll}
-              className="inline-flex min-h-7 items-center px-1.5 text-[11.5px] font-medium text-overdue underline-offset-2 hover:underline"
+              className="inline-flex min-h-11 items-center px-2.5 text-[11.5px] font-medium text-overdue underline-offset-2 hover:underline md:min-h-7 md:px-1.5"
             >
               Clear all
             </button>

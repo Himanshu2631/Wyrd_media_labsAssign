@@ -1,10 +1,5 @@
 import { X } from 'lucide-react'
-
-const FILTER_LABELS = {
-  overdue: 'Overdue',
-  blocked: 'Blocked',
-  due_today: 'Due today',
-}
+import { URGENCY_LABELS } from '../../utils/workFormat.js'
 
 function WorkViewToggle({
   viewMode,
@@ -59,14 +54,14 @@ function WorkViewToggle({
           <span>
             Showing{' '}
             <strong className="font-medium text-ink">
-              {FILTER_LABELS[activeFilter]}
+              {URGENCY_LABELS[activeFilter]}
             </strong>{' '}
             <span className="font-mono tabular-nums">({activeFilterCount})</span>
           </span>
           <button
             type="button"
             onClick={onClearFilter}
-            className="inline-flex min-h-8 items-center gap-1 rounded border border-border bg-surface px-2 py-1 text-[12px] font-medium text-ink transition-colors hover:bg-surface-subtle"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded border border-border bg-surface px-3 py-1.5 text-[12px] font-medium text-ink transition-colors hover:bg-surface-subtle md:min-h-8 md:gap-1 md:px-2 md:py-1"
           >
             <X className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Clear filter</span>

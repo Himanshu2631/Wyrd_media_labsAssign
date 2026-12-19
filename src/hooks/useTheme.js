@@ -2,9 +2,9 @@ import { useEffect, useState } from 'react'
 
 const THEME_STORAGE_KEY = 'wyrd-workspace-theme'
 
-function getInitialTheme() {
+function readSavedTheme() {
   if (typeof window === 'undefined') {
-    return 'light'
+    return null
   }
 
   try {
@@ -16,30 +16,63 @@ function getInitialTheme() {
     // Gracefully ignore unavailable or restricted localStorage.
   }
 
-  if (typeof window.matchMedia === 'function') {
+  return null
+}
+
+function getSystemTheme() {
+  if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
     return window.matchMedia('(prefers-color-scheme: dark)').matches
       ? 'dark'
       : 'light'
   }
-
   return 'light'
 }
 
-export function useTheme() {
-  const [theme, setTheme] = useState(getInitialTheme)
+function persistTheme(nextTheme) {
+  try {
+    window.localStorage.setItem(THEME_STORAGE_KEY, nextTheme)
+  } catch {
+    // Gracefully ignore unavailable or restricted localStorage.
+  }
+}
 
+export function useTheme() {
+  const [explicitTheme, setExplicitTheme] = useState(readSavedTheme)
+  const [systemTheme, setSystemTheme] = useState(getSystemTheme)
+
+  const theme = explicitTheme ?? systemTheme
+
+  // Sync the active theme attribute to <html> without writing OS defaults to storage.
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
-
-    try {
-      window.localStorage.setItem(THEME_STORAGE_KEY, theme)
-    } catch {
-      // Gracefully ignore unavailable or restricted localStorage.
-    }
   }, [theme])
 
+  // Follow live OS theme changes while the user has not chosen an explicit override.
+  useEffect(() => {
+    if (
+      explicitTheme !== null ||
+      typeof window === 'undefined' ||
+      typeof window.matchMedia !== 'function'
+    ) {
+      return undefined
+    }
+
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
+    function handleChange(event) {
+      setSystemTheme(event.matches ? 'dark' : 'light')
+    }
+
+    mediaQuery.addEventListener('change', handleChange)
+    return () => mediaQuery.removeEventListener('change', handleChange)
+  }, [explicitTheme])
+
+  function setTheme(nextTheme) {
+    setExplicitTheme(nextTheme)
+    persistTheme(nextTheme)
+  }
+
   function toggleTheme() {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
+    setTheme(theme === 'dark' ? 'light' : 'dark')
   }
 
   return {
