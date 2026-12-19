@@ -15,6 +15,12 @@ function WorkDetails({ item, today, peopleByInitials }) {
   if (overdue) flags.push({ label: 'Overdue', className: 'text-overdue bg-overdue-bg' })
   if (blocked) flags.push({ label: 'Blocked', className: 'text-blocked-text bg-blocked-bg' })
   if (dueToday) flags.push({ label: 'Due today', className: 'text-due-today bg-due-today-bg' })
+  if (item.isDemoCopy) {
+    flags.push({
+      label: 'Demo copy',
+      className: 'text-ink-secondary bg-bg border border-border',
+    })
+  }
 
   return (
     <div className="bg-surface-subtle/70 px-4 py-3 sm:px-5 sm:py-4">

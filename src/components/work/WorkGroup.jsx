@@ -21,9 +21,15 @@ function WorkGroup({
   onToggleGroup,
   expandedItemIds,
   onToggleItem,
+  visibleLimit = items.length,
+  onShowMore,
+  onShowAll,
 }) {
   if (items.length === 0) return null
 
+  const displayedItems = items.slice(0, visibleLimit)
+  const remainingCount = items.length - displayedItems.length
+  const isTruncated = remainingCount > 0
   const accent = GROUP_ACCENTS[groupKey] ?? GROUP_ACCENTS.other_active
   const headingId = `group-heading-${groupKey}`
   const panelId = `group-panel-${groupKey}`
@@ -58,7 +64,7 @@ function WorkGroup({
             {label}
           </h2>
           <span className="rounded-sm border border-border bg-surface px-1.5 py-0.5 font-mono text-[11px] leading-none tabular-nums text-ink-secondary">
-            {items.length}
+            {isTruncated ? `${displayedItems.length} of ${items.length}` : items.length}
           </span>
           {subtitle && (
             <span className="hidden truncate text-[12px] text-ink-secondary sm:inline">
@@ -110,7 +116,7 @@ function WorkGroup({
                 </tr>
               </thead>
               <tbody>
-                {items.map((item) => (
+                {displayedItems.map((item) => (
                   <WorkRow
                     key={item.id}
                     item={item}
@@ -126,7 +132,7 @@ function WorkGroup({
 
           {/* Mobile & compact tablet cards — zero horizontal scrolling */}
           <div className="space-y-2.5 lg:hidden">
-            {items.map((item) => (
+            {displayedItems.map((item) => (
               <WorkCard
                 key={item.id}
                 item={item}
@@ -137,6 +143,42 @@ function WorkGroup({
               />
             ))}
           </div>
+
+          {isTruncated && (
+            <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded border border-border bg-surface px-3 py-2 text-[12px]">
+              <span className="text-ink-secondary">
+                Showing{' '}
+                <span className="font-mono font-medium tabular-nums text-ink">
+                  {displayedItems.length}
+                </span>{' '}
+                of{' '}
+                <span className="font-mono font-medium tabular-nums text-ink">
+                  {items.length}
+                </span>{' '}
+                jobs
+              </span>
+              <div className="flex flex-wrap items-center gap-2">
+                {onShowMore && (
+                  <button
+                    type="button"
+                    onClick={() => onShowMore(groupKey)}
+                    className="inline-flex min-h-9 items-center rounded border border-border bg-bg px-3 py-1 text-[12px] font-medium text-ink transition-colors hover:bg-surface-subtle"
+                  >
+                    Show {Math.min(12, remainingCount)} more
+                  </button>
+                )}
+                {onShowAll && (
+                  <button
+                    type="button"
+                    onClick={() => onShowAll(groupKey, items.length)}
+                    className="inline-flex min-h-9 items-center rounded bg-ink px-3 py-1 text-[12px] font-medium text-bg transition-colors hover:opacity-90"
+                  >
+                    Show all {items.length} jobs
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
         </div>
       )}
     </section>
