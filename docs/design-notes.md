@@ -30,4 +30,6 @@ Separating deadline urgency (semantic accents and sans-semibold relative labels)
 
 ## AI Usage Disclosure
 
-ChatGPT was used for problem analysis, design exploration, and implementation guidance. Antigravity was used for AI-assisted implementation, unit/static testing, and code audits.
+- Used ChatGPT to understand the assignment, explore design alternatives, and plan the implementation.
+- Used Antigravity to assist with development, debugging, testing, and accessibility improvements.
+- I selected the final design direction, reviewed the implementation, and evaluated it against the assignment requirements.
