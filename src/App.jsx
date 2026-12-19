@@ -1,5 +1,6 @@
 import workItemsData from '../data/work-items.json'
 import peopleAndClientsData from '../data/people-and-clients.json'
+import { getWorkStats } from './utils/workUtils.js'
 
 function App() {
   const { today, items } = workItemsData
@@ -9,26 +10,16 @@ function App() {
     people.map((person) => [person.initials, person])
   )
 
-  const totalJobs = items.length
-  const uniqueClients = new Set(items.map((item) => item.client)).size
-  const completedJobs = items.filter((item) => item.status === 'done').length
-  const activeJobs = items.filter((item) => item.status !== 'done').length
-  const overdueJobs = items.filter(
-    (item) => item.status !== 'done' && item.due < today
-  ).length
-  const blockedJobs = items.filter((item) => item.status === 'blocked').length
-  const dueTodayJobs = items.filter(
-    (item) => item.status !== 'done' && item.due === today
-  ).length
+  const stats = getWorkStats(items, today)
 
   const summary = [
-    { label: 'Total jobs', value: totalJobs },
-    { label: 'Unique clients', value: uniqueClients },
-    { label: 'Active jobs', value: activeJobs },
-    { label: 'Completed jobs', value: completedJobs },
-    { label: 'Overdue jobs', value: overdueJobs },
-    { label: 'Blocked jobs', value: blockedJobs },
-    { label: 'Due today (unfinished)', value: dueTodayJobs },
+    { label: 'Total jobs', value: stats.total },
+    { label: 'Unique clients', value: stats.uniqueClients },
+    { label: 'Active jobs', value: stats.active },
+    { label: 'Completed jobs', value: stats.completed },
+    { label: 'Overdue jobs', value: stats.overdue },
+    { label: 'Blocked jobs', value: stats.blocked },
+    { label: 'Due today (unfinished)', value: stats.dueToday },
   ]
 
   return (
@@ -37,7 +28,8 @@ function App() {
         <h1 className="text-2xl font-semibold">All work (temporary verification view)</h1>
         <p className="mt-1 text-sm text-slate-600">
           Reference date: <span className="font-mono">{today}</span> · Team:{' '}
-          {people.length} people · Client directory: {clients.length} clients
+          {people.length} people · Client directory: {clients.length} clients ·
+          Needs attention: {stats.needsAttention}
         </p>
       </header>
 
