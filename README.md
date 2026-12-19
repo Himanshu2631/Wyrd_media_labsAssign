@@ -2,7 +2,7 @@
 
 An exception-first redesign of a production studio's **All work** screen (`50` jobs across `5` clients), built with React, Vite, and Tailwind CSS v4.
 
-- **Live deployment:** `[Add live deployment URL here]`
+- **Live deployment:** `https://wyrdmedialabsassign.vercel.app/`
 - **Design note (1 page):** [docs/design-notes.md](docs/design-notes.md)
 
 <p>
