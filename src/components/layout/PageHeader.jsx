@@ -18,6 +18,7 @@ function PageHeader({
   eyebrow = 'Production',
   title = 'All work.',
   totalJobs,
+  activeJobs,
   clientCount,
   referenceDate,
   children,
@@ -36,7 +37,9 @@ function PageHeader({
             {title}
           </h1>
           <p className="mt-2 font-serif text-[15px] italic text-ink-secondary md:text-[16px]">
-            {totalJobs} {jobLabel} across {clientCount} {clientLabel}
+            {totalJobs} {jobLabel}
+            {typeof activeJobs === 'number' ? ` · ${activeJobs} active` : ''}
+            {` · ${clientCount} ${clientLabel}`}
           </p>
         </div>
 

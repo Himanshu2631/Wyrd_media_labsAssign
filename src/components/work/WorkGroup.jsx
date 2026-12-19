@@ -1,0 +1,146 @@
+import { ChevronDown, ChevronRight } from 'lucide-react'
+import WorkRow from './WorkRow.jsx'
+import WorkCard from './WorkCard.jsx'
+
+const GROUP_ACCENTS = {
+  overdue: { dot: 'bg-overdue', text: 'text-overdue' },
+  blocked: { dot: 'bg-blocked', text: 'text-blocked-text' },
+  due_today: { dot: 'bg-due-today', text: 'text-due-today' },
+  other_active: { dot: 'bg-ink-secondary', text: 'text-ink' },
+  completed: { dot: 'bg-completed', text: 'text-completed' },
+}
+
+function WorkGroup({
+  groupKey,
+  label,
+  subtitle,
+  items,
+  today,
+  peopleByInitials,
+  isExpanded,
+  onToggleGroup,
+  expandedItemIds,
+  onToggleItem,
+}) {
+  if (items.length === 0) return null
+
+  const accent = GROUP_ACCENTS[groupKey] ?? GROUP_ACCENTS.other_active
+  const headingId = `group-heading-${groupKey}`
+  const panelId = `group-panel-${groupKey}`
+
+  return (
+    <section aria-labelledby={headingId} className="mb-6 last:mb-0">
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <button
+          type="button"
+          id={headingId}
+          aria-expanded={isExpanded}
+          aria-controls={panelId}
+          onClick={() => onToggleGroup(groupKey)}
+          className="flex min-w-0 flex-1 items-center gap-2 rounded py-1 text-left transition-colors hover:bg-surface-subtle/60"
+        >
+          {isExpanded ? (
+            <ChevronDown
+              className="h-4 w-4 shrink-0 text-ink-secondary"
+              aria-hidden="true"
+            />
+          ) : (
+            <ChevronRight
+              className="h-4 w-4 shrink-0 text-ink-secondary"
+              aria-hidden="true"
+            />
+          )}
+          <span
+            className={`h-2 w-2 shrink-0 rounded-full ${accent.dot}`}
+            aria-hidden="true"
+          />
+          <h2 className={`font-serif text-[20px] font-normal leading-tight ${accent.text}`}>
+            {label}
+          </h2>
+          <span className="rounded-sm border border-border bg-surface px-1.5 py-0.5 font-mono text-[11px] leading-none tabular-nums text-ink-secondary">
+            {items.length}
+          </span>
+          {subtitle && (
+            <span className="hidden truncate text-[12px] text-ink-secondary sm:inline">
+              · {subtitle}
+            </span>
+          )}
+        </button>
+      </div>
+
+      {subtitle && (
+        <p className="mb-2 text-[11.5px] text-ink-secondary sm:hidden">
+          {subtitle}
+        </p>
+      )}
+
+      {isExpanded && (
+        <div id={panelId}>
+          {/* Desktop grouped table — sized to show Deadline cleanly at laptop widths (1280px+) */}
+          <div className="hidden overflow-hidden rounded border border-border bg-surface lg:block">
+            <table className="w-full table-fixed border-collapse text-left">
+              <colgroup>
+                <col className="w-[34%]" />
+                <col className="w-[18%]" />
+                <col className="w-[15%]" />
+                <col className="w-[10%]" />
+                <col className="w-[10%]" />
+                <col className="w-[13%]" />
+              </colgroup>
+              <thead className="border-b border-border bg-surface-subtle text-[10px] uppercase tracking-[0.14em] text-ink-secondary">
+                <tr>
+                  <th scope="col" className="py-2 pl-8 pr-3 font-medium">
+                    Job
+                  </th>
+                  <th scope="col" className="px-2 py-2 font-medium">
+                    Client / Brand
+                  </th>
+                  <th scope="col" className="px-2 py-2 font-medium">
+                    Status
+                  </th>
+                  <th scope="col" className="px-2 py-2 font-medium">
+                    Priority
+                  </th>
+                  <th scope="col" className="px-2 py-2 font-medium">
+                    Owners
+                  </th>
+                  <th scope="col" className="py-2 pl-2 pr-4 text-right font-medium">
+                    Deadline
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {items.map((item) => (
+                  <WorkRow
+                    key={item.id}
+                    item={item}
+                    today={today}
+                    peopleByInitials={peopleByInitials}
+                    isExpanded={expandedItemIds.has(item.id)}
+                    onToggle={onToggleItem}
+                  />
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Mobile & compact tablet cards — zero horizontal scrolling */}
+          <div className="space-y-2.5 lg:hidden">
+            {items.map((item) => (
+              <WorkCard
+                key={item.id}
+                item={item}
+                today={today}
+                peopleByInitials={peopleByInitials}
+                isExpanded={expandedItemIds.has(item.id)}
+                onToggle={onToggleItem}
+              />
+            ))}
+          </div>
+        </div>
+      )}
+    </section>
+  )
+}
+
+export default WorkGroup
