@@ -4,7 +4,7 @@
 
 Opening the studio's work tracker at 10 am, a producer or account manager needs to answer:
 
-1. **Which jobs are overdue, and who is responsible?**
+1. **Which jobs are overdue, and who is assigned to them?**
 2. **Which jobs are blocked and require intervention?**
 3. **What work must be completed today?**
 

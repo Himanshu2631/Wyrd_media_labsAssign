@@ -54,7 +54,7 @@ All names, clients, brands, and jobs come unchanged from the original JSON files
 
 ## Three Primary User Questions
 
-1. **Which jobs are overdue, and who is responsible?**
+1. **Which jobs are overdue, and who is assigned to them?**
 2. **Which jobs are blocked and require intervention?**
 3. **What work must be completed today?**
 
@@ -91,6 +91,16 @@ All names, clients, brands, and jobs come unchanged from the original JSON files
   - **Normal (`50`):** Original dataset (`41` active, `9` completed, `10` overdue, `4` blocked, `5` due today, `18` needs attention).
   - **Empty (`0`):** Zeroed counts, no empty table headers or filters, clear **No work to display** state with a **Restore normal data** button (distinct from **No matching jobs** when search/filters exclude everything).
   - **Overloaded (`250`):** Five cloned copies with unique IDs (`WRD-101`..`WRD-150`, `-C2`..`-C5`). Exact totals: `205` active, `45` completed, `50` overdue, `20` blocked (`15` not overdue), `25` due today, `90` needs attention, `115` other active. Large groups cap initially at `12` items with `Show 12 more` / `Show all` controls, and synthetic rows display subtle ID chips in overloaded mode only.
+
+## Beyond the Brief
+
+Three details in the original dataset influenced my design decisions:
+
+- **Overlapping urgency:** A job can be both overdue and blocked. Summary filters include both conditions, but grouped views display each job only once, preventing double counting.
+- **Priority is not urgency:** Assigned priority reflects a job's importance, while deadline urgency reflects its time sensitivity. Both remain independently visible instead of being combined into a misleading priority score.
+- **Missing context:** A blocked status does not explain why a job is blocked or who can unblock it. Rather than inventing information, the interface preserves assigned owners and available job details.
+
+The goal was not simply to make the work tracker look better, but to make its information more useful and trustworthy when deciding what to do first.
 
 ## Tech Stack
 
