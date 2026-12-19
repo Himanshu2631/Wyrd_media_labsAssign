@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Menu, X } from 'lucide-react'
+import ThemeToggle from './ThemeToggle.jsx'
 
 function ClientList({ clients, selectedClient, onSelectClient }) {
   return (
@@ -34,7 +35,13 @@ function ClientList({ clients, selectedClient, onSelectClient }) {
   )
 }
 
-function Sidebar({ clients, selectedClient = '', onSelectClient }) {
+function Sidebar({
+  clients,
+  selectedClient = '',
+  onSelectClient,
+  theme,
+  onToggleTheme,
+}) {
   const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
@@ -67,20 +74,28 @@ function Sidebar({ clients, selectedClient = '', onSelectClient }) {
             </span>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setMenuOpen((prev) => !prev)}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-workspace-nav"
-            aria-label={menuOpen ? 'Close workspace directory' : 'Open workspace directory'}
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded border border-border bg-surface text-ink transition-colors hover:bg-surface-subtle"
-          >
-            {menuOpen ? (
-              <X className="h-5 w-5" aria-hidden="true" />
-            ) : (
-              <Menu className="h-5 w-5" aria-hidden="true" />
-            )}
-          </button>
+          <div className="flex shrink-0 items-center gap-2">
+            <ThemeToggle
+              theme={theme}
+              onToggle={onToggleTheme}
+              compactOnMobile
+            />
+
+            <button
+              type="button"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-workspace-nav"
+              aria-label={menuOpen ? 'Close workspace directory' : 'Open workspace directory'}
+              className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded border border-border bg-surface text-ink transition-colors hover:bg-surface-subtle"
+            >
+              {menuOpen ? (
+                <X className="h-5 w-5" aria-hidden="true" />
+              ) : (
+                <Menu className="h-5 w-5" aria-hidden="true" />
+              )}
+            </button>
+          </div>
         </div>
 
         <nav

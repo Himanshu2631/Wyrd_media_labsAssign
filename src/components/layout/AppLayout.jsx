@@ -1,6 +1,14 @@
 import Sidebar from './Sidebar.jsx'
 
-function AppLayout({ clients, selectedClient, onSelectClient, header, children }) {
+function AppLayout({
+  clients,
+  selectedClient,
+  onSelectClient,
+  theme,
+  onToggleTheme,
+  header,
+  children,
+}) {
   return (
     <div className="min-h-screen bg-bg text-ink md:flex">
       <a
@@ -14,12 +22,14 @@ function AppLayout({ clients, selectedClient, onSelectClient, header, children }
         clients={clients}
         selectedClient={selectedClient}
         onSelectClient={onSelectClient}
+        theme={theme}
+        onToggleTheme={onToggleTheme}
       />
 
       <main
         id="main-content"
         tabIndex={-1}
-        className="min-w-0 flex-1 px-4 py-6 outline-none sm:px-6 md:px-8 md:py-8 lg:px-12 lg:py-12"
+        className="min-w-0 flex-1 px-4 py-4 outline-none sm:px-6 sm:py-6 md:px-8 md:py-8 lg:px-12 lg:py-10"
       >
         <div className="mx-auto min-w-0 max-w-[1200px]">
           {header}

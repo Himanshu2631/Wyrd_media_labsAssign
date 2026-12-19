@@ -24,6 +24,7 @@ function WorkGroup({
   onToggleItem,
   visibleLimit = items.length,
   pageSize = OVERLOADED_GROUP_LIMIT,
+  showCopyId = false,
   onShowMore,
   onShowAll,
 }) {
@@ -87,8 +88,8 @@ function WorkGroup({
       <div id={panelId} hidden={!isExpanded}>
         {isExpanded && (
           <>
-          {/* Desktop grouped table — sized to show Deadline cleanly at laptop widths (1280px+) */}
-          <div className="hidden overflow-hidden rounded border border-border bg-surface lg:block">
+          {/* Desktop grouped table — shown at 1280px+ (xl) for comfortable column widths */}
+          <div className="hidden overflow-hidden rounded border border-border bg-surface xl:block">
             <table className="w-full table-fixed border-collapse text-left">
               <colgroup>
                 <col className="w-[34%]" />
@@ -129,14 +130,15 @@ function WorkGroup({
                     peopleByInitials={peopleByInitials}
                     isExpanded={expandedItemIds.has(item.id)}
                     onToggle={onToggleItem}
+                    showCopyId={showCopyId}
                   />
                 ))}
               </tbody>
             </table>
           </div>
 
-          {/* Mobile & compact tablet cards — zero horizontal scrolling */}
-          <div className="space-y-2.5 lg:hidden">
+          {/* Mobile & compact laptop/tablet cards (below 1280px) — zero horizontal scrolling */}
+          <div className="space-y-2.5 xl:hidden">
             {displayedItems.map((item) => (
               <WorkCard
                 key={item.id}
@@ -145,6 +147,7 @@ function WorkGroup({
                 peopleByInitials={peopleByInitials}
                 isExpanded={expandedItemIds.has(item.id)}
                 onToggle={onToggleItem}
+                showCopyId={showCopyId}
               />
             ))}
           </div>

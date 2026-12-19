@@ -154,8 +154,16 @@ function App() {
     }
   }
 
-  const visibleCount = visibleGroups.reduce((sum, group) => sum + group.items.length, 0)
-  const activeFilterCount = activeFilter ? visibleCount : 0
+  const viewMatchCount = visibleGroups.reduce((sum, group) => sum + group.items.length, 0)
+  const displayedCount = visibleGroups.reduce((sum, group) => {
+    if (!expandedGroups[group.key]) return sum
+    const limit =
+      datasetMode === 'overloaded'
+        ? groupDisplayLimits[group.key] ?? OVERLOADED_GROUP_LIMIT
+        : group.items.length
+    return sum + Math.min(group.items.length, limit)
+  }, 0)
+  const activeFilterCount = activeFilter ? viewMatchCount : 0
   const generalFiltersActive = hasActiveFilters(filters)
 
   function handleChangeDatasetMode(nextMode) {
@@ -259,7 +267,9 @@ function App() {
           options={datasetModeOptions}
           onSelectMode={handleChangeDatasetMode}
         />
-        <ThemeToggle theme={theme} onToggle={toggleTheme} />
+        <div className="hidden md:block">
+          <ThemeToggle theme={theme} onToggle={toggleTheme} />
+        </div>
       </div>
     </PageHeader>
   )
@@ -272,6 +282,8 @@ function App() {
       clients={clientEntries}
       selectedClient={filters.client}
       onSelectClient={handleSelectClient}
+      theme={theme}
+      onToggleTheme={toggleTheme}
       header={header}
     >
       <AttentionSummary
@@ -334,7 +346,8 @@ function App() {
             hasUrgencyFilter={Boolean(activeFilter)}
             activeUrgencyLabel={activeFilter ? URGENCY_LABELS[activeFilter] : null}
             resultCount={stats.total}
-            visibleCount={visibleCount}
+            viewMatchCount={viewMatchCount}
+            displayedCount={displayedCount}
             viewMode={viewMode}
             onSwitchToAllWork={() => handleSelectView('all_work')}
           />
@@ -360,6 +373,7 @@ function App() {
                       ? groupDisplayLimits[group.key] ?? OVERLOADED_GROUP_LIMIT
                       : group.items.length
                   }
+                  showCopyId={datasetMode === 'overloaded'}
                   onShowMore={handleShowMoreInGroup}
                   onShowAll={handleShowAllInGroup}
                 />

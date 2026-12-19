@@ -13,7 +13,7 @@ import {
 } from '../../utils/workFormat.js'
 import WorkDetails from './WorkDetails.jsx'
 
-function WorkCard({ item, today, peopleByInitials, isExpanded, onToggle }) {
+function WorkCard({ item, today, peopleByInitials, isExpanded, onToggle, showCopyId = false }) {
   const completed = isCompleted(item)
   const overdue = isOverdue(item, today)
   const blocked = isBlocked(item)
@@ -26,9 +26,9 @@ function WorkCard({ item, today, peopleByInitials, isExpanded, onToggle }) {
   else if (dueToday) accentBorder = 'border-l-[3px] border-l-due-today'
   else if (completed) accentBorder = 'border-l-[3px] border-l-completed'
 
-  let deadlineClass = 'text-ink-secondary'
-  if (overdue) deadlineClass = 'font-medium text-overdue'
-  else if (dueToday) deadlineClass = 'font-medium text-due-today'
+  let deadlineClass = 'font-serif italic text-[13px] text-ink-secondary'
+  if (overdue) deadlineClass = 'font-sans not-italic text-[12.5px] font-semibold text-overdue'
+  else if (dueToday) deadlineClass = 'font-sans not-italic text-[12.5px] font-semibold text-due-today'
 
   let statusClass = 'text-ink'
   if (blocked) statusClass = 'text-blocked-text'
@@ -52,6 +52,11 @@ function WorkCard({ item, today, peopleByInitials, isExpanded, onToggle }) {
               }`}
             >
               {item.title}
+              {showCopyId && item.isDemoCopy && (
+                <span className="ml-1.5 inline-block rounded-sm border border-border bg-bg px-1 py-0.5 align-middle font-mono text-[10px] font-normal leading-none text-ink-secondary no-underline">
+                  {item.id}
+                </span>
+              )}
             </h3>
             <p className="mt-1 text-[12px] text-ink-secondary">
               {item.client} · {item.brand}
@@ -125,7 +130,7 @@ function WorkCard({ item, today, peopleByInitials, isExpanded, onToggle }) {
           <time
             dateTime={item.due}
             title={formatFullDate(item.due)}
-            className={`font-serif text-[13px] italic ${deadlineClass}`}
+            className={`tabular-nums ${deadlineClass}`}
           >
             {formatRelativeDue(item, today)}
           </time>

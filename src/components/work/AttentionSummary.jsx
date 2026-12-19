@@ -1,4 +1,4 @@
-import { AlertCircle, Ban, Clock } from 'lucide-react'
+import { AlertCircle, Ban, Clock, Filter } from 'lucide-react'
 
 const CARD_CONFIG = [
   {
@@ -7,8 +7,9 @@ const CARD_CONFIG = [
     Icon: AlertCircle,
     textColor: 'text-overdue',
     iconColor: 'text-overdue',
+    topAccent: 'border-t-overdue',
     activeClasses: 'border-overdue bg-overdue-bg',
-    inactiveClasses: 'border-border bg-surface hover:bg-surface-subtle',
+    inactiveClasses: 'border-border bg-surface hover:border-overdue/70 hover:bg-surface-subtle',
     dotColor: 'bg-overdue',
   },
   {
@@ -17,8 +18,9 @@ const CARD_CONFIG = [
     Icon: Ban,
     textColor: 'text-blocked-text',
     iconColor: 'text-blocked',
+    topAccent: 'border-t-blocked',
     activeClasses: 'border-blocked bg-blocked-bg',
-    inactiveClasses: 'border-border bg-surface hover:bg-surface-subtle',
+    inactiveClasses: 'border-border bg-surface hover:border-blocked/70 hover:bg-surface-subtle',
     dotColor: 'bg-blocked',
   },
   {
@@ -27,8 +29,9 @@ const CARD_CONFIG = [
     Icon: Clock,
     textColor: 'text-due-today',
     iconColor: 'text-due-today',
+    topAccent: 'border-t-due-today',
     activeClasses: 'border-due-today bg-due-today-bg',
-    inactiveClasses: 'border-border bg-surface hover:bg-surface-subtle',
+    inactiveClasses: 'border-border bg-surface hover:border-due-today/70 hover:bg-surface-subtle',
     dotColor: 'bg-due-today',
   },
 ]
@@ -48,7 +51,7 @@ function AttentionSummary({
   return (
     <section
       aria-label="Actionable summary filters"
-      className="mb-4 grid grid-cols-3 gap-2 sm:mb-6 sm:gap-3"
+      className="mb-3 grid grid-cols-3 gap-2 sm:mb-5 sm:gap-3"
     >
       {CARD_CONFIG.map((card) => {
         const count = counts[card.key]
@@ -75,8 +78,10 @@ function AttentionSummary({
             aria-pressed={isSelected}
             aria-label={ariaLabel}
             onClick={() => onSelectFilter(isSelected ? null : card.key)}
-            className={`group flex min-w-0 flex-col rounded border px-2.5 py-2.5 text-left transition-colors sm:px-4 sm:py-3 ${
-              isSelected ? `${card.activeClasses} ring-1 ring-inset ring-current/15` : card.inactiveClasses
+            className={`group flex min-w-0 cursor-pointer flex-col rounded border border-t-2 px-2.5 py-2 text-left transition-colors sm:px-4 sm:py-2.5 ${card.topAccent} ${
+              isSelected
+                ? `${card.activeClasses} ring-1 ring-inset ring-current/15`
+                : card.inactiveClasses
             }`}
           >
             <div className="flex w-full items-center justify-between gap-1">
@@ -86,7 +91,7 @@ function AttentionSummary({
                   aria-hidden="true"
                 />
                 <span
-                  className={`truncate text-[10px] font-medium uppercase tracking-[0.1em] sm:text-[11px] sm:tracking-[0.12em] ${
+                  className={`truncate text-[10px] font-medium uppercase tracking-[0.08em] sm:text-[11px] sm:tracking-[0.12em] ${
                     isSelected ? 'text-ink' : 'text-ink-secondary'
                   }`}
                 >
@@ -94,17 +99,22 @@ function AttentionSummary({
                 </span>
               </span>
 
-              {isSelected && (
+              {isSelected ? (
                 <span
-                  className={`hidden h-1.5 w-1.5 shrink-0 rounded-full sm:inline-block ${card.dotColor}`}
+                  className={`hidden h-2 w-2 shrink-0 rounded-full sm:inline-block ${card.dotColor}`}
+                  aria-hidden="true"
+                />
+              ) : (
+                <Filter
+                  className="hidden h-3 w-3 shrink-0 text-ink-secondary/60 transition-colors group-hover:text-ink sm:inline-block"
                   aria-hidden="true"
                 />
               )}
             </div>
 
-            <div className="mt-1 flex items-baseline justify-between gap-2 sm:mt-1.5">
+            <div className="mt-1 flex items-baseline justify-between gap-2">
               <span
-                className={`font-mono text-[22px] font-normal leading-none tabular-nums sm:text-[28px] ${card.textColor}`}
+                className={`font-mono text-[26px] font-semibold leading-none tabular-nums sm:text-[32px] ${card.textColor}`}
               >
                 {count}
               </span>
@@ -114,16 +124,10 @@ function AttentionSummary({
                     isSelected ? 'text-ink' : 'text-ink-secondary'
                   }`}
                 >
-                  {hint}
+                  {isSelected ? 'Filtered · clear' : hint}
                 </span>
               )}
             </div>
-
-            {isSelected && (
-              <span className="mt-1 hidden text-[10px] font-medium uppercase tracking-[0.1em] text-ink sm:inline">
-                Filtered · click to clear
-              </span>
-            )}
           </button>
         )
       })}

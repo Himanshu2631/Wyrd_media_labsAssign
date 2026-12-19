@@ -16,7 +16,7 @@ function WorkViewToggle({
   ]
 
   return (
-    <div className="mb-4 flex flex-wrap items-center justify-between gap-3 sm:mb-6">
+    <div className="mb-3 flex flex-wrap items-center justify-between gap-2.5 sm:mb-5 sm:gap-3">
       <div
         role="group"
         aria-label="Work view"

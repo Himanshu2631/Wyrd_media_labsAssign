@@ -41,7 +41,7 @@ function getPriorityClasses(priority) {
   }
 }
 
-function WorkRow({ item, today, peopleByInitials, isExpanded, onToggle }) {
+function WorkRow({ item, today, peopleByInitials, isExpanded, onToggle, showCopyId = false }) {
   const completed = isCompleted(item)
   const overdue = isOverdue(item, today)
   const blocked = isBlocked(item)
@@ -54,9 +54,9 @@ function WorkRow({ item, today, peopleByInitials, isExpanded, onToggle }) {
   else if (blocked) accentBorder = 'border-l-[3px] border-l-blocked'
   else if (dueToday) accentBorder = 'border-l-[3px] border-l-due-today'
 
-  let deadlineClass = 'text-ink-secondary'
-  if (overdue) deadlineClass = 'font-medium text-overdue'
-  else if (dueToday) deadlineClass = 'font-medium text-due-today'
+  let deadlineClass = 'font-serif italic text-[13px] text-ink-secondary'
+  if (overdue) deadlineClass = 'font-sans not-italic text-[12.5px] font-semibold text-overdue'
+  else if (dueToday) deadlineClass = 'font-sans not-italic text-[12.5px] font-semibold text-due-today'
 
   const ownerNames = item.owners
     .map((initials) => peopleByInitials.get(initials)?.name ?? initials)
@@ -95,6 +95,11 @@ function WorkRow({ item, today, peopleByInitials, isExpanded, onToggle }) {
                 }`}
               >
                 {item.title}
+                {showCopyId && item.isDemoCopy && (
+                  <span className="ml-1.5 inline-block rounded-sm border border-border bg-bg px-1 py-0.5 align-middle font-mono text-[10px] font-normal leading-none text-ink-secondary no-underline">
+                    {item.id}
+                  </span>
+                )}
               </span>
               {overdue && blocked && (
                 <span className="mt-1 inline-flex items-center gap-1 rounded-sm bg-blocked-bg px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.08em] text-blocked-text">
@@ -153,7 +158,7 @@ function WorkRow({ item, today, peopleByInitials, isExpanded, onToggle }) {
           <time
             dateTime={item.due}
             title={formatFullDate(item.due)}
-            className={`font-serif text-[13px] italic tabular-nums ${deadlineClass}`}
+            className={`tabular-nums ${deadlineClass}`}
           >
             {formatRelativeDue(item, today)}
           </time>

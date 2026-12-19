@@ -21,7 +21,8 @@ function WorkFilters({
   hasUrgencyFilter,
   activeUrgencyLabel,
   resultCount,
-  visibleCount,
+  viewMatchCount,
+  displayedCount,
   viewMode,
   onSwitchToAllWork,
 }) {
@@ -71,13 +72,15 @@ function WorkFilters({
       : 'All work'
   const hiddenByScopeCount =
     viewMode === 'needs_attention' && !hasUrgencyFilter
-      ? Math.max(0, resultCount - visibleCount)
+      ? Math.max(0, resultCount - viewMatchCount)
       : 0
+  const isTruncatedOrCollapsed = displayedCount < viewMatchCount
+  const showChipsRow = activeChips.length > 0 || canClearAll
 
   return (
     <section
       aria-label="Search and filters"
-      className="mb-4 rounded border border-border bg-surface p-3 sm:mb-5 sm:p-4"
+      className="mb-3 rounded border border-border bg-surface p-2.5 sm:mb-5 sm:p-4"
     >
       {/* Top row: single search input + mobile Filters toggle */}
       <div className="flex flex-col gap-2.5 md:flex-row md:flex-wrap md:items-center">
@@ -234,45 +237,61 @@ function WorkFilters({
       </div>
 
       {/* Active chips + contextual count + Clear all */}
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-border-subtle pt-2.5 text-[12px]">
-        <div className="flex flex-wrap items-center gap-1.5">
-          {activeChips.map((chip) => (
-            <button
-              key={chip.key}
-              type="button"
-              onClick={() => onRemoveFilter(chip.key)}
-              aria-label={`Remove ${chip.label} filter`}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-sm border border-border bg-bg px-2.5 py-1.5 text-[11.5px] text-ink transition-colors hover:bg-surface-subtle md:min-h-7 md:gap-1 md:px-2 md:py-0.5"
-            >
-              <span className="max-w-[200px] truncate">{chip.label}</span>
-              <X className="h-3 w-3 shrink-0 text-ink-secondary" aria-hidden="true" />
-            </button>
-          ))}
+      <div
+        className={`mt-2 flex flex-wrap items-center gap-2 border-t border-border-subtle pt-2 text-[12px] sm:mt-3 sm:pt-2.5 ${
+          showChipsRow ? 'justify-between' : 'justify-end'
+        }`}
+      >
+        {showChipsRow && (
+          <div className="flex flex-wrap items-center gap-1.5">
+            {activeChips.map((chip) => (
+              <button
+                key={chip.key}
+                type="button"
+                onClick={() => onRemoveFilter(chip.key)}
+                aria-label={`Remove ${chip.label} filter`}
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-sm border border-border bg-bg px-2.5 py-1.5 text-[11.5px] text-ink transition-colors hover:bg-surface-subtle md:min-h-7 md:gap-1 md:px-2 md:py-0.5"
+              >
+                <span className="max-w-[200px] truncate">{chip.label}</span>
+                <X className="h-3 w-3 shrink-0 text-ink-secondary" aria-hidden="true" />
+              </button>
+            ))}
 
-          {canClearAll && (
-            <button
-              type="button"
-              onClick={onClearAll}
-              className="inline-flex min-h-11 items-center px-2.5 text-[11.5px] font-medium text-overdue underline-offset-2 hover:underline md:min-h-7 md:px-1.5"
-            >
-              Clear all
-            </button>
-          )}
-
-          {!canClearAll && (
-            <span className="text-ink-secondary">
-              No active search or filters
-            </span>
-          )}
-        </div>
+            {canClearAll && (
+              <button
+                type="button"
+                onClick={onClearAll}
+                className="inline-flex min-h-11 items-center px-2.5 text-[11.5px] font-medium text-overdue underline-offset-2 hover:underline md:min-h-7 md:px-1.5"
+              >
+                Clear all
+              </button>
+            )}
+          </div>
+        )}
 
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-ink-secondary">
           <span>
-            <span className="font-mono font-medium tabular-nums text-ink">
-              {visibleCount}
-            </span>{' '}
-            shown in <span className="font-medium text-ink">{scopeLabel}</span>
-            {generalFilterCount > 0 && (
+            {isTruncatedOrCollapsed ? (
+              <>
+                Showing{' '}
+                <span className="font-mono font-medium tabular-nums text-ink">
+                  {displayedCount}
+                </span>{' '}
+                of{' '}
+                <span className="font-mono font-medium tabular-nums text-ink">
+                  {viewMatchCount}
+                </span>{' '}
+                in <span className="font-medium text-ink">{scopeLabel}</span>
+              </>
+            ) : (
+              <>
+                <span className="font-mono font-medium tabular-nums text-ink">
+                  {viewMatchCount}
+                </span>{' '}
+                in <span className="font-medium text-ink">{scopeLabel}</span>
+              </>
+            )}
+            {generalFilterCount > 0 && resultCount !== viewMatchCount && (
               <>
                 {' '}
                 ·{' '}
