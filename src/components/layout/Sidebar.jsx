@@ -1,25 +1,40 @@
 import { useEffect, useState } from 'react'
 import { Menu, X } from 'lucide-react'
 
-function ClientList({ clients }) {
+function ClientList({ clients, selectedClient, onSelectClient }) {
   return (
-    <ul className="space-y-1">
-      {clients.map((client) => (
-        <li
-          key={client.name}
-          className="flex items-baseline justify-between gap-2 py-1 text-[13px] text-ink-sidebar-secondary"
-        >
-          <span className="truncate">{client.name}</span>
-          <span className="font-mono text-[11px] tabular-nums text-ink-sidebar-secondary">
-            {client.count}
-          </span>
-        </li>
-      ))}
+    <ul className="space-y-0.5">
+      {clients.map((client) => {
+        const isSelected = selectedClient === client.name
+        return (
+          <li key={client.name}>
+            <button
+              type="button"
+              aria-pressed={isSelected}
+              onClick={() => onSelectClient(isSelected ? '' : client.name)}
+              className={`flex min-h-9 w-full items-baseline justify-between gap-2 rounded-sm px-2 py-1.5 text-left text-[13px] transition-colors md:min-h-0 md:py-1 ${
+                isSelected
+                  ? 'bg-surface font-medium text-ink'
+                  : 'text-ink-sidebar-secondary hover:bg-surface/60 hover:text-ink'
+              }`}
+            >
+              <span className="truncate">{client.name}</span>
+              <span
+                className={`font-mono text-[11px] tabular-nums ${
+                  isSelected ? 'text-ink' : 'text-ink-sidebar-secondary'
+                }`}
+              >
+                {client.count}
+              </span>
+            </button>
+          </li>
+        )
+      })}
     </ul>
   )
 }
 
-function Sidebar({ clients }) {
+function Sidebar({ clients, selectedClient = '', onSelectClient }) {
   const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
@@ -33,6 +48,11 @@ function Sidebar({ clients }) {
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [menuOpen])
 
+  function handleMobileSelectClient(clientName) {
+    onSelectClient(clientName)
+    setMenuOpen(false)
+  }
+
   return (
     <>
       {/* Mobile compact header (replaces permanent sidebar below md) */}
@@ -42,8 +62,8 @@ function Sidebar({ clients }) {
             <span className="font-serif text-[20px] italic leading-none text-ink">
               Workspace
             </span>
-            <span className="text-[11px] uppercase tracking-[0.14em] text-ink-sidebar-secondary">
-              All work
+            <span className="truncate text-[11px] uppercase tracking-[0.14em] text-ink-sidebar-secondary">
+              {selectedClient || 'All work'}
             </span>
           </div>
 
@@ -66,25 +86,33 @@ function Sidebar({ clients }) {
         {menuOpen && (
           <nav
             id="mobile-workspace-nav"
-            aria-label="Workspace directory"
+            aria-label="Mobile workspace directory"
             className="border-t border-border px-4 py-4"
           >
             <p className="mb-2 text-[10px] font-medium uppercase tracking-[0.14em] text-ink-sidebar-secondary">
               Production
             </p>
-            <a
-              href="#main-content"
-              aria-current="page"
-              onClick={() => setMenuOpen(false)}
-              className="mb-4 flex min-h-11 items-center rounded border border-border bg-surface px-3 text-[13px] font-medium text-ink"
+            <button
+              type="button"
+              aria-pressed={!selectedClient}
+              onClick={() => handleMobileSelectClient('')}
+              className={`mb-4 flex min-h-11 w-full items-center rounded border px-3 text-left text-[13px] transition-colors ${
+                !selectedClient
+                  ? 'border-ink bg-surface font-medium text-ink'
+                  : 'border-border bg-bg text-ink-sidebar-secondary hover:bg-surface'
+              }`}
             >
-              All work
-            </a>
+              All clients
+            </button>
 
             <p className="mb-2 text-[10px] font-medium uppercase tracking-[0.14em] text-ink-sidebar-secondary">
               Clients
             </p>
-            <ClientList clients={clients} />
+            <ClientList
+              clients={clients}
+              selectedClient={selectedClient}
+              onSelectClient={handleMobileSelectClient}
+            />
           </nav>
         )}
       </header>
@@ -101,18 +129,27 @@ function Sidebar({ clients }) {
           <p className="mb-2 text-[10px] font-medium uppercase tracking-[0.14em] text-ink-sidebar-secondary">
             Production
           </p>
-          <a
-            href="#main-content"
-            aria-current="page"
-            className="mb-6 block border-l-2 border-ink py-1 pl-3 text-[13px] font-medium text-ink"
+          <button
+            type="button"
+            aria-pressed={!selectedClient}
+            onClick={() => onSelectClient('')}
+            className={`mb-6 block w-full border-l-2 py-1 pl-3 text-left text-[13px] transition-colors ${
+              !selectedClient
+                ? 'border-ink font-medium text-ink'
+                : 'border-transparent text-ink-sidebar-secondary hover:text-ink'
+            }`}
           >
             All work
-          </a>
+          </button>
 
           <p className="mb-2 text-[10px] font-medium uppercase tracking-[0.14em] text-ink-sidebar-secondary">
             Clients
           </p>
-          <ClientList clients={clients} />
+          <ClientList
+            clients={clients}
+            selectedClient={selectedClient}
+            onSelectClient={onSelectClient}
+          />
         </nav>
       </aside>
     </>

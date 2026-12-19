@@ -1,6 +1,6 @@
 import Sidebar from './Sidebar.jsx'
 
-function AppLayout({ clients, header, children }) {
+function AppLayout({ clients, selectedClient, onSelectClient, header, children }) {
   return (
     <div className="min-h-screen bg-bg text-ink md:flex">
       <a
@@ -10,7 +10,11 @@ function AppLayout({ clients, header, children }) {
         Skip to main content
       </a>
 
-      <Sidebar clients={clients} />
+      <Sidebar
+        clients={clients}
+        selectedClient={selectedClient}
+        onSelectClient={onSelectClient}
+      />
 
       <main
         id="main-content"
