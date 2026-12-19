@@ -1,1 +1,131 @@
 @import "tailwindcss";
+
+/*
+ * Design tokens — Editorial Productivity / Exception-First Workspace.
+ * Light theme preserves the warm paper personality of the starter app.
+ * Dark theme tokens are tuned independently for contrast and eye comfort
+ * (ready for future theme switching via [data-theme="dark"]).
+ */
+:root {
+  color-scheme: light;
+
+  /* Neutrals */
+  --bg: #f6f3eb;
+  --sidebar: #eae6dc;
+  --surface: #fcfaf5;
+  --surface-subtle: #efece3;
+  --ink: #26241f;
+  --ink-secondary: #70695d;
+  /* Slightly deeper than --ink-secondary so labels keep >= 4.5:1 on --sidebar */
+  --ink-sidebar-secondary: #686156;
+  --border: #d8d1c3;
+  --border-subtle: #e5dfd2;
+  --focus-ring: #34678a;
+
+  /* Semantic exception & completion colours */
+  --status-overdue: #ad382c;
+  --status-overdue-bg: #f6e6e3;
+  --status-blocked: #a5681f;
+  /* Accessible companion for small text on warm cream surfaces (>= 5.2:1) */
+  --status-blocked-text: #8f5818;
+  --status-blocked-bg: #f6ece0;
+  --status-due-today: #34678a;
+  --status-due-today-bg: #e5eef3;
+  --status-completed: #52734d;
+  --status-completed-bg: #e8efe6;
+
+  /* Typography (loaded in index.html) */
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  /* Spacing scale: 4, 8, 12, 16, 24, 32, 48px */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Neutrals */
+  --bg: #191917;
+  --sidebar: #141412;
+  --surface: #24231f;
+  --surface-subtle: #201f1b;
+  --ink: #f2efe7;
+  --ink-secondary: #b5afa3;
+  --ink-sidebar-secondary: #b5afa3;
+  --border: #403d35;
+  --border-subtle: #312e28;
+  --focus-ring: #78a9c8;
+
+  /* Semantic colours lifted and softened for dark paper surfaces */
+  --status-overdue: #eb7a6d;
+  --status-overdue-bg: #362220;
+  --status-blocked: #dda04e;
+  --status-blocked-text: #dda04e;
+  --status-blocked-bg: #332a1d;
+  --status-due-today: #78a9c8;
+  --status-due-today-bg: #1e2c36;
+  --status-completed: #8eb586;
+  --status-completed-bg: #222e21;
+}
+
+/* Expose tokens as Tailwind v4 utility classes using inline CSS variable refs. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-sidebar: var(--sidebar);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-sidebar-secondary: var(--ink-sidebar-secondary);
+  --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
+  --color-focus-ring: var(--focus-ring);
+
+  --color-overdue: var(--status-overdue);
+  --color-overdue-bg: var(--status-overdue-bg);
+  --color-blocked: var(--status-blocked);
+  --color-blocked-text: var(--status-blocked-text);
+  --color-blocked-bg: var(--status-blocked-bg);
+  --color-due-today: var(--status-due-today);
+  --color-due-today-bg: var(--status-due-today-bg);
+  --color-completed: var(--status-completed);
+  --color-completed-bg: var(--status-completed-bg);
+
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  /* Clear, high-contrast keyboard focus ring across interactive elements. */
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}

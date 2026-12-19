@@ -1,90 +1,131 @@
 import workItemsData from '../data/work-items.json'
 import peopleAndClientsData from '../data/people-and-clients.json'
+import AppLayout from './components/layout/AppLayout.jsx'
+import PageHeader from './components/layout/PageHeader.jsx'
 import { getWorkStats } from './utils/workUtils.js'
 
 function App() {
   const { today, items } = workItemsData
-  const { people, clients } = peopleAndClientsData
+  const { people } = peopleAndClientsData
 
   const peopleByInitials = new Map(
     people.map((person) => [person.initials, person])
   )
 
+  // Derive client list and counts directly from the work items dataset.
+  const clientCountMap = new Map()
+  for (const item of items) {
+    clientCountMap.set(item.client, (clientCountMap.get(item.client) ?? 0) + 1)
+  }
+  const clientEntries = [...clientCountMap.entries()].map(([name, count]) => ({
+    name,
+    count,
+  }))
+
   const stats = getWorkStats(items, today)
 
   const summary = [
-    { label: 'Total jobs', value: stats.total },
-    { label: 'Unique clients', value: stats.uniqueClients },
-    { label: 'Active jobs', value: stats.active },
-    { label: 'Completed jobs', value: stats.completed },
-    { label: 'Overdue jobs', value: stats.overdue },
-    { label: 'Blocked jobs', value: stats.blocked },
-    { label: 'Due today (unfinished)', value: stats.dueToday },
+    { label: 'Total', value: stats.total, tone: 'text-ink' },
+    { label: 'Active', value: stats.active, tone: 'text-ink' },
+    { label: 'Needs attention', value: stats.needsAttention, tone: 'text-ink' },
+    { label: 'Overdue', value: stats.overdue, tone: 'text-overdue' },
+    { label: 'Blocked', value: stats.blocked, tone: 'text-blocked-text' },
+    { label: 'Due today', value: stats.dueToday, tone: 'text-due-today' },
+    { label: 'Completed', value: stats.completed, tone: 'text-completed' },
   ]
 
-  return (
-    <main className="mx-auto max-w-7xl p-6 text-slate-900">
-      <header className="mb-6">
-        <h1 className="text-2xl font-semibold">All work (temporary verification view)</h1>
-        <p className="mt-1 text-sm text-slate-600">
-          Reference date: <span className="font-mono">{today}</span> · Team:{' '}
-          {people.length} people · Client directory: {clients.length} clients ·
-          Needs attention: {stats.needsAttention}
-        </p>
-      </header>
+  const header = (
+    <PageHeader
+      totalJobs={stats.total}
+      clientCount={stats.uniqueClients}
+      referenceDate={today}
+    />
+  )
 
-      <section className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+  return (
+    <AppLayout clients={clientEntries} header={header}>
+      {/* Temporary summary strip (replaced in the grouped-table stage) */}
+      <section
+        aria-label="Work summary"
+        className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7"
+      >
         {summary.map((stat) => (
           <div
             key={stat.label}
-            className="rounded border border-slate-200 bg-white p-3"
+            className="rounded border border-border bg-surface px-3 py-2"
           >
-            <p className="text-xs text-slate-500">{stat.label}</p>
-            <p className="mt-1 text-xl font-semibold">{stat.value}</p>
+            <p className="text-[10px] font-medium uppercase tracking-[0.12em] text-ink-secondary">
+              {stat.label}
+            </p>
+            <p className={`mt-1 font-mono text-[20px] leading-tight tabular-nums ${stat.tone}`}>
+              {stat.value}
+            </p>
           </div>
         ))}
       </section>
 
-      <div className="overflow-x-auto rounded border border-slate-200">
-        <table className="min-w-full border-collapse text-left text-sm">
-          <thead className="bg-slate-100 text-xs uppercase tracking-wide text-slate-600">
-            <tr>
-              <th className="border-b border-slate-200 px-3 py-2">ID</th>
-              <th className="border-b border-slate-200 px-3 py-2">Title</th>
-              <th className="border-b border-slate-200 px-3 py-2">Client</th>
-              <th className="border-b border-slate-200 px-3 py-2">Brand</th>
-              <th className="border-b border-slate-200 px-3 py-2">Type</th>
-              <th className="border-b border-slate-200 px-3 py-2">Status</th>
-              <th className="border-b border-slate-200 px-3 py-2">Priority</th>
-              <th className="border-b border-slate-200 px-3 py-2">Owners</th>
-              <th className="border-b border-slate-200 px-3 py-2">Due</th>
-            </tr>
-          </thead>
-          <tbody>
-            {items.map((item) => (
-              <tr key={item.id} className="border-b border-slate-100">
-                <td className="px-3 py-2 font-mono whitespace-nowrap">{item.id}</td>
-                <td className="px-3 py-2">{item.title}</td>
-                <td className="px-3 py-2 whitespace-nowrap">{item.client}</td>
-                <td className="px-3 py-2 whitespace-nowrap">{item.brand}</td>
-                <td className="px-3 py-2 whitespace-nowrap">{item.type}</td>
-                <td className="px-3 py-2 font-mono whitespace-nowrap">{item.status}</td>
-                <td className="px-3 py-2 whitespace-nowrap">{item.priority}</td>
-                <td className="px-3 py-2 whitespace-nowrap">
-                  {item.owners
-                    .map((initials) => {
-                      const person = peopleByInitials.get(initials)
-                      return person ? `${initials} (${person.name})` : initials
-                    })
-                    .join(', ')}
-                </td>
-                <td className="px-3 py-2 font-mono whitespace-nowrap">{item.due}</td>
+      {/* Temporary flat data table preserving all original job fields */}
+      <section aria-label="All work items">
+        <div className="overflow-x-auto rounded border border-border bg-surface">
+          <table className="min-w-full border-collapse text-left text-[13px]">
+            <thead className="bg-surface-subtle text-[10px] uppercase tracking-[0.14em] text-ink-secondary">
+              <tr>
+                <th className="border-b border-border px-3 py-2 font-medium">ID</th>
+                <th className="border-b border-border px-3 py-2 font-medium">Title</th>
+                <th className="border-b border-border px-3 py-2 font-medium">Client</th>
+                <th className="border-b border-border px-3 py-2 font-medium">Brand</th>
+                <th className="border-b border-border px-3 py-2 font-medium">Type</th>
+                <th className="border-b border-border px-3 py-2 font-medium">Status</th>
+                <th className="border-b border-border px-3 py-2 font-medium">Priority</th>
+                <th className="border-b border-border px-3 py-2 font-medium">Owners</th>
+                <th className="border-b border-border px-3 py-2 text-right font-medium">Due</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </main>
+            </thead>
+            <tbody>
+              {items.map((item) => (
+                <tr
+                  key={item.id}
+                  className="border-b border-border-subtle last:border-b-0 hover:bg-surface-subtle"
+                >
+                  <td className="px-3 py-2 font-mono text-[11px] whitespace-nowrap text-ink-secondary">
+                    {item.id}
+                  </td>
+                  <td className="min-w-[220px] px-3 py-2 text-ink">
+                    {item.title}
+                  </td>
+                  <td className="px-3 py-2 whitespace-nowrap text-ink-secondary">
+                    {item.client}
+                  </td>
+                  <td className="px-3 py-2 whitespace-nowrap text-ink-secondary">
+                    {item.brand}
+                  </td>
+                  <td className="px-3 py-2 whitespace-nowrap text-ink-secondary">
+                    {item.type}
+                  </td>
+                  <td className="px-3 py-2 font-mono text-[11px] whitespace-nowrap text-ink">
+                    {item.status}
+                  </td>
+                  <td className="px-3 py-2 whitespace-nowrap text-ink-secondary">
+                    {item.priority}
+                  </td>
+                  <td className="px-3 py-2 whitespace-nowrap text-ink-secondary">
+                    {item.owners
+                      .map((initials) => {
+                        const person = peopleByInitials.get(initials)
+                        return person ? `${initials} (${person.name})` : initials
+                      })
+                      .join(', ')}
+                  </td>
+                  <td className="px-3 py-2 text-right font-mono text-[12px] whitespace-nowrap tabular-nums text-ink-secondary">
+                    {item.due}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </AppLayout>
   )
 }
 
